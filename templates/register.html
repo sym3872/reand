@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/login.css">
+    <title>회원가입</title>
+</head>
+<body>
+    <div id="main">
+        <p id="login">회원가입</p>
+
+        <div id="all_id">
+            <label class="size">아이디<br>
+                <input class="id" type="text" id="user_id" required>
+            </label>
+        </div>
+        <div id="all__id">
+            <label class="size">비밀번호<br>
+                <input class="id" type="password" id="user_pw" required>
+            </label>
+        </div>
+        <div id="all__id">
+            <label class="size">비밀번호 확인<br>
+                <input class="id" type="password" id="user_pw_check" required>
+            </label>
+        </div>
+
+        <p id="error_msg" style="color:red; display:none;"></p>
+
+        <button id="bu" onclick="register()">회원가입</button>
+
+        <hr style="margin-top: 30px;">
+        <p id="no_account">이미 계정이 있으신가요? <a href="/">로그인</a></p>
+    </div>
+
+    <script>
+        async function register() {
+            const user_id = document.getElementById("user_id").value;
+            const user_pw = document.getElementById("user_pw").value;
+            const user_pw_check = document.getElementById("user_pw_check").value;
+
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_id, user_pw, user_pw_check })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                window.location.href = "/";
+            } else {
+                document.getElementById("error_msg").style.display = "block";
+                document.getElementById("error_msg").textContent = result.message;
+            }
+        }
+    </script>
+</body>
+</html>
